@@ -86,7 +86,7 @@ class WEN_Call_To_Action {
 	public function __construct() {
 
 		$this->plugin_name = 'wen-call-to-action';
-		$this->version = '1.2.0';
+		$this->version = WEN_CALL_TO_ACTION_VERSION;
 
 		$this->load_dependencies();
 		$this->set_locale();
