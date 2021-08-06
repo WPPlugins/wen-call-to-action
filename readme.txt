@@ -3,7 +3,7 @@ Contributors: wenthemes
 Donate link: https://wenthemes.com/item/wordpress-plugins/wen-call-to-action/
 Tags: Call To Action, Calls To Action, CTA, CTA Button, shortcode, widget, call outs, call out, message box, conversion box, button, shortcode button
 Requires at least: 4.8
-Tested up to: 5.7
+Tested up to: 5.8
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -58,6 +58,9 @@ Nice, make a post on the [Support Forum](http://wordpress.org/support/plugin/wen
 3. Display CTA in front-end (Blue Sky theme)
 
 == Changelog ==
+
+= 1.4.2 - Aug 06 2021 =
+* Compatibility tested upto WordPress 5.8
 
 = 1.4.1 - Mar 08 2021 =
 * Compatibility tested upto WordPress 5.7
