@@ -1,4 +1,9 @@
 <?php
+
+if (! defined('ABSPATH')) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * The file that defines the core plugin class.
  *
@@ -12,21 +17,9 @@
  * @subpackage WEN_Call_To_Action/includes
  */
 
-/**
- * The core plugin class.
- *
- * This is used to define internationalization, admin-specific hooks, and
- * public-facing site hooks.
- *
- * Also maintains the unique identifier of this plugin as well as the current
- * version of the plugin.
- *
- * @since      1.0.0
- * @package    WEN_Call_To_Action
- * @subpackage WEN_Call_To_Action/includes
- * @author     WEN Themes <info@wenthemes.com>
- */
-class WEN_Call_To_Action {
+
+class WEN_Call_To_Action
+{
 
 	/**
 	 * The loader that's responsible for maintaining and registering all hooks that power
@@ -83,19 +76,19 @@ class WEN_Call_To_Action {
 	 *
 	 * @since    1.0.0
 	 */
-	public function __construct() {
+	public function __construct()
+	{
 
 		$this->plugin_name = 'wen-call-to-action';
 		$this->version = WEN_CALL_TO_ACTION_VERSION;
 
 		$this->load_dependencies();
 		$this->set_locale();
-		$this->plugin_admin  = new WEN_Call_To_Action_Admin( $this->get_plugin_name(), $this->get_version() );
-		$this->plugin_public = new WEN_Call_To_Action_Public( $this->get_plugin_name(), $this->get_version() );
+		$this->plugin_admin  = new WEN_Call_To_Action_Admin($this->get_plugin_name(), $this->get_version());
+		$this->plugin_public = new WEN_Call_To_Action_Public($this->get_plugin_name(), $this->get_version());
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 		$this->define_short_codes();
-
 	}
 
 	/**
@@ -114,33 +107,33 @@ class WEN_Call_To_Action {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function load_dependencies() {
+	private function load_dependencies()
+	{
 
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-wen-call-to-action-loader.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wen-call-to-action-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-wen-call-to-action-i18n.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wen-call-to-action-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wen-call-to-action-admin.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wen-call-to-action-admin.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-wen-call-to-action-public.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wen-call-to-action-public.php';
 
 		$this->loader = new WEN_Call_To_Action_Loader();
-
 	}
 
 	/**
@@ -152,13 +145,13 @@ class WEN_Call_To_Action {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function set_locale() {
+	private function set_locale()
+	{
 
 		$plugin_i18n = new WEN_Call_To_Action_i18n();
-		$plugin_i18n->set_domain( $this->get_plugin_name() );
+		$plugin_i18n->set_domain($this->get_plugin_name());
 
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
+		$this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
 	}
 
 	/**
@@ -167,10 +160,10 @@ class WEN_Call_To_Action {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function define_short_codes() {
+	private function define_short_codes()
+	{
 
-		add_shortcode( 'wen_cta', array( $this->plugin_public, 'shortcode_cb_wen_cta' ) );
-
+		add_shortcode('wen_cta', array($this->plugin_public, 'shortcode_cb_wen_cta'));
 	}
 
 	/**
@@ -180,28 +173,28 @@ class WEN_Call_To_Action {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function define_admin_hooks() {
+	private function define_admin_hooks()
+	{
 
 		$plugin_admin = $this->plugin_admin;
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 
 		// Add Admin column.
-		$this->loader->add_filter( 'manage_'.WEN_CALL_TO_ACTION_POST_TYPE_CTA.'_posts_columns', $plugin_admin, 'usage_column_head' );
-		$this->loader->add_action( 'manage_'.WEN_CALL_TO_ACTION_POST_TYPE_CTA.'_posts_custom_column', $plugin_admin, 'usage_column_content', 10, 2 );
+		$this->loader->add_filter('manage_' . WEN_CALL_TO_ACTION_POST_TYPE_CTA . '_posts_columns', $plugin_admin, 'usage_column_head');
+		$this->loader->add_action('manage_' . WEN_CALL_TO_ACTION_POST_TYPE_CTA . '_posts_custom_column', $plugin_admin, 'usage_column_content', 10, 2);
 
 		// Add metaboxes.
-		$this->loader->add_action( 'add_meta_boxes', $plugin_admin, 'add_cta_meta_boxes' );
-		$this->loader->add_action( 'save_post', $plugin_admin, 'save_cta_detail_meta_box' );
-		$this->loader->add_action( 'save_post', $plugin_admin, 'save_cta_design_meta_box' );
+		$this->loader->add_action('add_meta_boxes', $plugin_admin, 'add_cta_meta_boxes');
+		$this->loader->add_action('save_post', $plugin_admin, 'save_cta_detail_meta_box');
+		$this->loader->add_action('save_post', $plugin_admin, 'save_cta_design_meta_box');
 
 		// Row actions.
-		$this->loader->add_filter( 'post_row_actions', $plugin_admin, 'customize_row_actions', 10, 2 );
+		$this->loader->add_filter('post_row_actions', $plugin_admin, 'customize_row_actions', 10, 2);
 
 		// Hide publishing actions.
-		$this->loader->add_action( 'admin_head-post.php', $plugin_admin, 'hide_publishing_actions' );
-		$this->loader->add_action( 'admin_head-post-new.php', $plugin_admin, 'hide_publishing_actions' );
-
+		$this->loader->add_action('admin_head-post.php', $plugin_admin, 'hide_publishing_actions');
+		$this->loader->add_action('admin_head-post-new.php', $plugin_admin, 'hide_publishing_actions');
 	}
 
 	/**
@@ -211,22 +204,22 @@ class WEN_Call_To_Action {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function define_public_hooks() {
+	private function define_public_hooks()
+	{
 
 		$plugin_public = $this->plugin_public;
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
+		$this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
 
 		// Register custom post type.
-		$this->loader->add_filter( 'init', $plugin_public, 'custom_post_types' );
+		$this->loader->add_filter('init', $plugin_public, 'custom_post_types');
 
 		// Add default class.
-		$this->loader->add_filter( 'wen_call_to_action_filter_custom_class', $plugin_public, 'add_extra_custom_class', 10, 2 );
+		$this->loader->add_filter('wen_call_to_action_filter_custom_class', $plugin_public, 'add_extra_custom_class', 10, 2);
 
 		// Enable shortcode in Text widget.
-		add_filter( 'widget_text', 'shortcode_unautop' );
-		add_filter( 'widget_text', 'do_shortcode' );
-
+		add_filter('widget_text', 'shortcode_unautop');
+		add_filter('widget_text', 'do_shortcode');
 	}
 
 	/**
@@ -234,7 +227,8 @@ class WEN_Call_To_Action {
 	 *
 	 * @since    1.0.0
 	 */
-	public function run() {
+	public function run()
+	{
 		$this->loader->run();
 	}
 
@@ -245,7 +239,8 @@ class WEN_Call_To_Action {
 	 * @since     1.0.0
 	 * @return    string    The name of the plugin.
 	 */
-	public function get_plugin_name() {
+	public function get_plugin_name()
+	{
 		return $this->plugin_name;
 	}
 
@@ -255,7 +250,8 @@ class WEN_Call_To_Action {
 	 * @since     1.0.0
 	 * @return    WEN_Call_To_Action_Loader    Orchestrates the hooks of the plugin.
 	 */
-	public function get_loader() {
+	public function get_loader()
+	{
 		return $this->loader;
 	}
 
@@ -265,7 +261,8 @@ class WEN_Call_To_Action {
 	 * @since     1.0.0
 	 * @return    string    The version number of the plugin.
 	 */
-	public function get_version() {
+	public function get_version()
+	{
 		return $this->version;
 	}
 }
