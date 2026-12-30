@@ -7,9 +7,11 @@
  * Plugin Name: WEN Call To Action
  * Plugin URI: https://wenthemes.com/item/wordpress-plugins/wen-call-to-action/
  * Description: Easily create call to action for your WordPress site.
- * Version: 2.0
+ * Version: 2.0.1
  * Author: WEN Themes
  * Author URI: https://wenthemes.com
+ * Requires at least: 4.8
+ * Requires PHP: 7.4
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: wen-call-to-action
@@ -23,7 +25,7 @@ if ( ! defined( 'WPINC' ) ) {
 // Define.
 define( 'WEN_CALL_TO_ACTION_NAME', 'WEN Call To Action' );
 define( 'WEN_CALL_TO_ACTION_SLUG', 'wen-call-to-action' );
-define( 'WEN_CALL_TO_ACTION_VERSION', '2.0' );
+define( 'WEN_CALL_TO_ACTION_VERSION', '2.0.1' );
 define( 'WEN_CALL_TO_ACTION_BASENAME', basename( dirname( __FILE__ ) ) );
 define( 'WEN_CALL_TO_ACTION_DIR', rtrim( plugin_dir_path( __FILE__ ), '/' ) );
 define( 'WEN_CALL_TO_ACTION_URL', rtrim( plugin_dir_url( __FILE__ ), '/' ) );
